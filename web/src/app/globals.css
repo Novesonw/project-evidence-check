@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f1ede2;
+  --color-surface: #fbf8f0;
+  --color-ink: #18221c;
+  --color-muted: #687267;
+  --color-line: #d8d1c0;
+  --color-forest: #17573f;
+  --color-forest-deep: #0e3829;
+  --color-citron: #dbe7bc;
+  --color-ochre: #966119;
+  --color-ochre-soft: #f6e7c5;
+  --color-brick: #a13d2b;
+  --color-brick-soft: #f2d9d0;
+  --color-sage: #dce8dd;
+  --font-sans: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-citron);
+  color: var(--color-ink);
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.paper-grid {
+  background-image: radial-gradient(rgba(24, 34, 28, 0.14) 0.7px, transparent 0.7px);
+  background-size: 15px 15px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .enter-late {
+    animation: enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
