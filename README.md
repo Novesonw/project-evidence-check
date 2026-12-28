@@ -125,7 +125,8 @@ npm run check
 │  ├─ prd.md
 │  ├─ rules-v1.md
 │  ├─ evidence.md
-│  └─ runbook.md
+│  ├─ runbook.md
+│  └─ peer-project-scan.md
 ├─ .github/workflows/ci.yml
 └─ web/                       # Next.js 应用
    ├─ src/app/                # 页面与 Route Handlers
