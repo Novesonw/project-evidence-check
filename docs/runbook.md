@@ -34,7 +34,7 @@ npm run check
 
 - **地址**：<https://web-production-cb89d1cf.up.railway.app>
 - **平台**：Railway；项目 `project-evidence-check`，环境 `production`，服务 `web`，区域 `iad`
-- **自动部署**：服务已连接 GitHub `Novesonw/project-evidence-check` 的 `main` 分支；Railpack 构建，根目录 `/web`，Node 24（`.nvmrc`）
+- **来源与部署**：服务已连接 GitHub `Novesonw/project-evidence-check` 的 `main` 分支；Railpack 构建，根目录 `/web`，Node 24（`.nvmrc`）。实测 push 到 `main` 未自动触发新部署，更新后用 `railway service redeploy --from-source` 或在 Railway 面板手动部署
 - **持久化**：Volume `web-volume`（0.5GB）挂载到 `/data`；`EVIDENCE_DB_PATH=/data/evidence.db`
 - **环境变量**：`EVIDENCE_DB_PATH=/data/evidence.db`、`NEXT_TELEMETRY_DISABLED=1`；`GITHUB_TOKEN` 尚未设置
 - **成本**：Railway Free（新账户目前处于 30 天 Trial；到期后需确认切回 Free）
