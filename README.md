@@ -100,7 +100,7 @@ npm start
 
 记录在 [docs/evidence.md](docs/evidence.md)：
 
-- `npm run check`：ESLint、TypeScript、Vitest 全部通过（4 个测试文件、14 个测试）
+- `npm run check`：ESLint、TypeScript、Vitest 全部通过（5 个测试文件、15 个测试）
 - `npm run build`：Next.js 16.5.3 生产构建通过
 - 2 个真实公开仓库完成端到端扫描（`sindresorhus/slugify`、`mermaid-js/mermaid-live-editor`）
 - Railway 线上部署：健康检查与首页返回 200；最终自测报告 `d879d992c7c3` 为 24 通过 / 1 待确认 / 0 需修复

@@ -28,7 +28,7 @@ cd web
 npm run check
 ```
 
-健康检查：`GET /api/health`。
+健康检查：`GET /api/health`。它会读取一次 SQLite；数据库不可用时返回 503。
 
 ## 当前线上部署（2026-12-29）
 
