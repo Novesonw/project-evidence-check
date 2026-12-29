@@ -54,6 +54,8 @@ export async function fetchRawText(
       signal: AbortSignal.timeout(RAW_TIMEOUT_MS),
     });
     if (!response.ok) return null;
+    const declaredBytes = Number(response.headers.get("content-length"));
+    if (Number.isFinite(declaredBytes) && declaredBytes > MAX_SCAN_BYTES) return null;
     const text = await response.text();
     return text.length > MAX_SCAN_BYTES ? text.slice(0, MAX_SCAN_BYTES) : text;
   } catch {
@@ -156,17 +158,26 @@ export async function collectSupportFacts(data: GitHubData): Promise<SupportFact
   const workflowPaths = paths
     .filter(
       (path) =>
-        /^\.github\/workflows\/[^/]+\.(?:ya?ml)$/i.test(path) ||
-        otherCiFiles.has(path.toLowerCase()),
+        (sizeByPath.get(path) ?? 0) <= MAX_SCAN_BYTES &&
+        (/^\.github\/workflows\/[^/]+\.(?:ya?ml)$/i.test(path) ||
+          otherCiFiles.has(path.toLowerCase())),
     )
     .slice(0, 3);
-  const packageJsonPath =
+  const packageJsonCandidate =
     paths.find((path) => path.toLowerCase() === "package.json") ??
     paths
       .filter((path) => path.toLowerCase().endsWith("/package.json"))
       .sort((a, b) => a.split("/").length - b.split("/").length || a.localeCompare(b))[0] ??
     null;
-  const gitignorePath = paths.find((path) => path === ".gitignore") ?? null;
+  const packageJsonPath =
+    packageJsonCandidate && (sizeByPath.get(packageJsonCandidate) ?? 0) <= MAX_SCAN_BYTES
+      ? packageJsonCandidate
+      : null;
+  const gitignoreCandidate = paths.find((path) => path === ".gitignore") ?? null;
+  const gitignorePath =
+    gitignoreCandidate && (sizeByPath.get(gitignoreCandidate) ?? 0) <= MAX_SCAN_BYTES
+      ? gitignoreCandidate
+      : null;
 
   const secretCandidates = paths
     .filter((path) => {

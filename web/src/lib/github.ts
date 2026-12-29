@@ -47,6 +47,7 @@ interface RepoApi {
   forks_count: number;
   license: { name: string; spdx_id: string | null } | null;
   default_branch: string;
+  private: boolean;
   archived: boolean;
   fork: boolean;
   size: number;
@@ -199,6 +200,9 @@ function toRepoMeta(repo: RepoApi): RepoMeta {
 export async function fetchGitHubData(owner: string, name: string): Promise<GitHubData> {
   const repoPath = `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}`;
   const repo = await requestJson<RepoApi>(repoPath);
+  if (repo.private) {
+    throw new GitHubError("只支持体检公开仓库。", { code: "forbidden", status: 403 });
+  }
 
   let readme: ReadmeData | null = null;
   try {

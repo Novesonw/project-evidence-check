@@ -20,7 +20,7 @@ export async function performScan(rawInput: string): Promise<ScanRecord> {
 
   const store = getScanStore();
   const baseReport = await analyzeRepository(parsed.owner, parsed.name);
-  const previous = store.getLatestScanForRepo(parsed.fullName);
+  const previous = store.getLatestScanForRepo(baseReport.repo.fullName);
   const report = previous
     ? { ...baseReport, comparison: compareChecks(baseReport.checks, previous) }
     : baseReport;
