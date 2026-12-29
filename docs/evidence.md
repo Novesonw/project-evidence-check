@@ -21,14 +21,15 @@
 | 2026-12-29 | 线上部署 | `https://web-production-cb89d1cf.up.railway.app`；`GET /api/health` 返回 200，首页返回 200 | Railway 首次部署 `f2613dd2-bbd9-416e-ad41-4a3d2c2c11e9` 在部署完成时为 SUCCESS（后被新部署替换为 REMOVED）；实际 HTTP 请求 | Railway Railpack，根目录 `/web`，Node 24 |
 | 2026-12-29 | 线上报告与导出 | 报告页 200；Markdown 导出 200，最终自测导出 6100 字节 | 对生产地址 `GET /reports/d879d992c7c3`、`GET /api/scans/d879d992c7c3/export` | 真实请求，不是静态示例 |
 | 2026-12-29 | 自己仓库的真实修复复测 | `Novesonw/project-evidence-check`：`18 通过 / 5 待确认 / 2 需修复` → `21 / 3 / 1` → `24 / 1 / 0` | 生产 `POST /api/scans`，报告 id 依次为 `9e945585a142`、`75ab5c53e5bb`、`d879d992c7c3`；对应提交 `cba1cd4`、`f55129a`、`f34bb9c` | 修改包括在线 Demo 链接、真实截图、嵌套 `package.json` 识别、根 `.gitignore`；最后 1 项待确认是“提交分散在多个迭代日”，不伪造时间线 |
-| 2026-12-29 | SQLite 持久化 | 两次重新部署后，旧报告 `9e945585a142`、`75ab5c53e5bb` 仍返回 200 | 部署记录 `934bdf8e-f430-4cf2-9a7e-765790c2adba`（f55129a，观察时为 SUCCESS，后被替换）与 `8b43971f-538f-4465-a7a6-9be1b16c9159`（f34bb9c，当前 SUCCESS）；生产 `GET /reports/[id]` | Railway Volume `web-volume` 500MB 挂载在 `/data`，`EVIDENCE_DB_PATH=/data/evidence.db` |
+| 2026-12-29 | 线上种子报告 | `mermaid-js/mermaid-live-editor`：22 通过 / 1 待确认 / 2 需修复 | 生产 `POST /api/scans`，报告 id `72b8e759cb06`，commit `62b0086` | 作为首页“最近报告”的公开样本；与本地种子扫描计数一致 |
+| 2026-12-29 | SQLite 持久化 | 连续重新部署后，旧报告 `9e945585a142`、`75ab5c53e5bb` 仍返回 200 | 部署记录 `934bdf8e-f430-4cf2-9a7e-765790c2adba`（f55129a，观察时为 SUCCESS，后被替换）、`8b43971f-538f-4465-a7a6-9be1b16c9159`（f34bb9c，同上）与 `7abe502f-ff17-452a-8852-dd42a8ef18fd`（b903a18，当前 SUCCESS）；生产 `GET /reports/[id]` | Railway Volume `web-volume` 500MB 挂载在 `/data`，`EVIDENCE_DB_PATH=/data/evidence.db` |
 | 2026-12-29 | 线上界面截图 | 首页与最终报告各一张 1440×1000 JPEG，用于 README | 通过 Microlink 对生产 URL 截图，源文件保存后只做了缩放/转码 | 是真实线上页面渲染；不是真实浏览器自动化 E2E |
 | 2026-12-29 | GitHub 仓库展示信息 | `homepage` 设为线上地址，topics 设为 `developer-tools`、`github-api`、`nextjs`、`portfolio`、`sqlite`、`student-project`、`typescript` | GitHub REST API 返回 200 | README 里同时有带 `Demo` 标签的 Markdown 链接 |
 
 ## 明确未完成（不能当作成果使用）
 
 - **真实用户访谈 / 内测：0 人**。没有做过，也不在简历或 README 里写成做过。
-- **约 30 个公开仓库的人工标注对照集**：尚未完成。目前只有 2 个真实仓库的本地种子扫描、1 个自己仓库的 3 次线上自测，以及合成样本测试。
+- **约 30 个公开仓库的人工标注对照集**：尚未完成。目前有 2 个真实仓库的本地种子扫描、`mermaid-js/mermaid-live-editor` 的 1 次线上种子扫描、自己仓库的 3 次线上自测，以及合成样本测试。
 - **外部反馈、留存、真实使用量**：没有。
 - **真实浏览器自动化 E2E**：未完成。已验证生产服务的 HTTP 路径、构建和线上截图；没有真正的浏览器自动化 E2E 记录。
 - **任何面试/录用影响**：没有证据，不写这类宣称。
