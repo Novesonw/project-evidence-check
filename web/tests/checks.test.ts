@@ -10,9 +10,11 @@ describe("runChecks", () => {
     expect(checks).toHaveLength(25);
     expect(checks.filter((check) => check.status !== "pass")).toEqual([]);
     const report = buildScanReport(facts, checks);
-    expect(report.summary.headline).toBe("证据齐全，可以拿出来讲");
     expect(report.summary.counts).toEqual({ pass: 25, review: 0, issue: 0, total: 25 });
     expect(report.evidenceCards.length).toBeGreaterThanOrEqual(3);
+    expect(Object.hasOwn(report.summary, "headline")).toBe(false);
+    expect(Object.hasOwn(report, "prompts")).toBe(false);
+    expect(Object.hasOwn(report, "limitations")).toBe(false);
   });
 
   it("finds the missing foundation in a weak snapshot", () => {
@@ -23,10 +25,10 @@ describe("runChecks", () => {
     expect(checks.find((check) => check.id === "security.secretPatterns")?.status).toBe("issue");
     expect(checks.find((check) => check.id === "eng.tests")?.status).toBe("issue");
     const report = buildScanReport(facts, checks);
-    expect(report.summary.headline).toBe("先把项目讲清楚");
     expect(report.summary.priorityCheckIds[0]).toBe("readme.exists");
     expect(report.summary.counts.issue).toBeGreaterThan(8);
     expect(report.evidenceCards).toEqual([]);
+    expect(Object.hasOwn(report.summary, "headline")).toBe(false);
   });
 
   it("turns a pass into a regression when compared to a good scan", () => {

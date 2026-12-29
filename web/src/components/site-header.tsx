@@ -9,14 +9,7 @@ export function SiteHeader() {
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-forest font-serif text-lg leading-none text-paper shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)]">
             证
           </span>
-          <span className="flex flex-col leading-none">
-            <span className="font-serif text-[1.05rem] font-semibold tracking-tight text-ink">
-              项目证据体检
-            </span>
-            <span className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-muted">
-              Project Evidence
-            </span>
-          </span>
+          <span className="font-serif text-[1.05rem] font-semibold tracking-tight text-ink">项目证据体检</span>
         </Link>
         <nav className="hidden items-center gap-7 text-[13px] text-muted md:flex" aria-label="主要导航">
           <Link href="/#method" className="transition-colors hover:text-ink">

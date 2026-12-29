@@ -133,7 +133,6 @@ export interface AnalysisFacts {
 }
 
 export interface ReportSummary {
-  headline: string;
   lede: string;
   counts: {
     pass: number;
@@ -141,7 +140,6 @@ export interface ReportSummary {
     issue: number;
     total: number;
   };
-  highIssueCount: number;
   priorityCheckIds: string[];
 }
 
@@ -182,8 +180,6 @@ export interface ScanReport {
   dimensions: DimensionResult[];
   summary: ReportSummary;
   evidenceCards: EvidenceCard[];
-  prompts: string[];
-  limitations: string[];
   snapshot: ScanSnapshot;
   comparison: ReportComparison | null;
 }

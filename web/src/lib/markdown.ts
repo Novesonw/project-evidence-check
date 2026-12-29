@@ -1,5 +1,4 @@
-import { getDimension } from "./dimensions";
-import type { CheckResult, CheckStatus, ScanRecord, ScanReport } from "./types";
+import type { CheckResult, CheckStatus, ScanRecord } from "./types";
 
 const statusName: Record<CheckStatus, string> = {
   pass: "通过",
@@ -30,7 +29,6 @@ export function reportToMarkdown(record: ScanRecord): string {
   const lines: string[] = [
     `# 项目证据体检：${report.repo.fullName}`,
     "",
-    `> 结论：${report.summary.headline}`,
     `> ${report.summary.lede}`,
     `> 扫描时间：${report.snapshot.scannedAt} · commit \`${report.snapshot.commitSha.slice(0, 7)}\``,
     "",
@@ -65,32 +63,14 @@ export function reportToMarkdown(record: ScanRecord): string {
     lines.push("");
   }
 
-  if (report.prompts.length > 0) {
-    lines.push("## 面试前自问", "");
-    report.prompts.forEach((prompt, index) => lines.push(`${index + 1}. ${prompt}`));
-    lines.push("");
-  }
-
   lines.push("## 详细检查", "");
   for (const dimension of report.dimensions) {
     lines.push(`### ${dimension.index} ${dimension.name} · ${dimension.label}`, "");
-    lines.push(dimension.description, "");
     for (const check of report.checks.filter((item) => item.dimension === dimension.id)) {
       lines.push(...renderCheck(check));
     }
     lines.push("");
   }
 
-  lines.push("## 检查范围与局限", "");
-  for (const item of report.limitations) lines.push(`- ${item}`);
-  lines.push("", "本报告是启发式检查，不是招聘方的官方判断。", "");
   return lines.join("\n");
-}
-
-export function reportTitle(report: ScanReport): string {
-  return `项目证据体检：${report.repo.fullName}`;
-}
-
-export function dimensionLabel(id: CheckResult["dimension"]): string {
-  return getDimension(id).name;
 }

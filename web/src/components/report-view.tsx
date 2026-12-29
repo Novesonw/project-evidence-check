@@ -171,7 +171,6 @@ function DimensionSection({
           <span className="pt-1.5 font-mono text-[11px] tracking-[0.15em] text-muted">{dimension.index}</span>
           <div>
             <h3 className="font-serif text-3xl tracking-[-0.025em] text-ink">{dimension.name}</h3>
-            <p className="mt-1.5 text-sm text-muted">{dimension.description}</p>
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-2 pl-8 sm:pl-0">
@@ -267,11 +266,7 @@ export function ReportView({ record }: { record: ScanRecord }) {
         <section className="overflow-hidden rounded-[1.75rem] border border-ink/10 bg-surface shadow-[0_24px_60px_-44px_rgba(24,34,28,0.5)]">
           <div className="grid lg:grid-cols-[1.04fr_0.96fr]">
             <div className="p-6 sm:p-8 lg:p-9">
-              <p className="kicker text-muted">Verdict</p>
-              <h2 className="mt-3 font-serif text-4xl leading-[1.2] tracking-[-0.035em] text-ink sm:text-[2.8rem]">
-                {report.summary.headline}
-              </h2>
-              <p className="mt-4 max-w-xl text-sm leading-7 text-muted">{report.summary.lede}</p>
+              <p className="max-w-xl text-[15px] leading-7 text-ink/80">{report.summary.lede}</p>
               <div className="mt-7 grid max-w-md grid-cols-3 divide-x divide-line overflow-hidden rounded-2xl border border-line bg-paper/45">
                 {countLabel(report.summary.counts.pass, "通过", "text-forest")}
                 {countLabel(report.summary.counts.review, "待确认", "text-ochre")}
@@ -291,7 +286,6 @@ export function ReportView({ record }: { record: ScanRecord }) {
                   </span>
                   <div>
                     <p className="text-sm font-semibold text-ink">这次没有需要修复的项</p>
-                    <p className="mt-1 text-xs leading-5 text-muted">接下来练习把它讲成一个两分钟的面试故事。</p>
                   </div>
                 </div>
               ) : (
@@ -332,14 +326,9 @@ export function ReportView({ record }: { record: ScanRecord }) {
         </section>
 
         <section className="mt-10 scroll-mt-24">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="kicker text-muted">At a glance</p>
-              <h2 className="mt-2 font-serif text-3xl tracking-[-0.03em] text-ink sm:text-4xl">六个维度</h2>
-            </div>
-            <p className="max-w-sm text-sm leading-6 text-muted">
-              每个维度下，一根短条代表一项检查；点进去看具体证据。
-            </p>
+          <div>
+            <p className="kicker text-muted">At a glance</p>
+            <h2 className="mt-2 font-serif text-3xl tracking-[-0.03em] text-ink sm:text-4xl">六个维度</h2>
           </div>
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {report.dimensions.map((dimension) => (
@@ -352,11 +341,10 @@ export function ReportView({ record }: { record: ScanRecord }) {
           </div>
         </section>
 
-        <section className="mt-10 grid gap-4 lg:grid-cols-[1.12fr_0.88fr]">
+        <section className="mt-10">
           <div className="rounded-[1.55rem] border border-line bg-surface p-6 sm:p-7">
             <p className="kicker text-muted">Resume material</p>
             <h2 className="mt-2 font-serif text-3xl tracking-[-0.03em] text-ink">可以如实写进简历的证据</h2>
-            <p className="mt-2 text-sm leading-6 text-muted">只在仓库有对应证据时出现。没有证据的部分，先别写。</p>
             {report.evidenceCards.length > 0 ? (
               <ul className="mt-5 space-y-3">
                 {report.evidenceCards.map((card) => (
@@ -370,38 +358,16 @@ export function ReportView({ record }: { record: ScanRecord }) {
               </ul>
             ) : (
               <p className="mt-5 rounded-2xl border border-dashed border-line bg-paper/45 p-4 text-sm leading-6 text-muted">
-                目前还没有通过项能支撑简历表述。先修复上面的高优先级问题，再回来复测。
+                暂无可以写进简历的履历素材。
               </p>
             )}
-          </div>
-          <div className="relative overflow-hidden rounded-[1.55rem] bg-forest-deep p-6 text-paper sm:p-7">
-            <div aria-hidden className="paper-grid absolute inset-0 opacity-[0.18]" />
-            <div className="relative">
-              <p className="kicker text-citron/80">Before the interview</p>
-              <h2 className="mt-2 font-serif text-3xl tracking-[-0.03em]">面试前自问</h2>
-              <ol className="mt-5 space-y-4">
-                {report.prompts.map((prompt, index) => (
-                  <li key={prompt} className="flex gap-3.5">
-                    <span className="pt-0.5 font-mono text-[11px] text-citron/75">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <p className="text-sm leading-7 text-paper/85">{prompt}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
           </div>
         </section>
 
         <section id="full-check" className="mt-12 scroll-mt-24">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="kicker text-muted">Full check</p>
-              <h2 className="mt-2 font-serif text-4xl tracking-[-0.03em] text-ink sm:text-5xl">逐项证据</h2>
-            </div>
-            <p className="max-w-md text-sm leading-6 text-muted">
-              {report.summary.counts.total} 项检查按维度展开。每条先看观察结果，再看建议；证据链接都指向本次读取的 commit。
-            </p>
+          <div>
+            <p className="kicker text-muted">Full check</p>
+            <h2 className="mt-2 font-serif text-4xl tracking-[-0.03em] text-ink sm:text-5xl">逐项证据</h2>
           </div>
           <div className="mt-8 space-y-11">
             {report.dimensions.map((dimension) => (
@@ -414,18 +380,6 @@ export function ReportView({ record }: { record: ScanRecord }) {
           </div>
         </section>
 
-        <section className="mt-12 rounded-[1.55rem] border border-line bg-surface p-6 sm:p-7">
-          <p className="kicker text-muted">Scope &amp; limits</p>
-          <h2 className="mt-2 font-serif text-2xl tracking-[-0.025em] text-ink">这份报告不替你做什么</h2>
-          <ul className="mt-4 grid gap-2.5 text-sm leading-6 text-muted md:grid-cols-2">
-            {report.limitations.map((item) => (
-              <li key={item} className="flex gap-2.5">
-                <span aria-hidden className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-muted" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
       </div>
     </main>
   );
