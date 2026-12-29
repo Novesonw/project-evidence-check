@@ -20,7 +20,7 @@
 | `demo.reachable` | 扫描时可以打开 | 探测到 2xx/3xx → 通过；401/403/405/406/429/451、内网地址或拦截 → 待确认；404/域名不可用/超时/5xx → 需修复；没有链接 → 待确认 |
 | `demo.https` | 使用 HTTPS | https → 通过；http 或没有链接 → 待确认 |
 
-Demo 探测是带 SSRF 防护的 `GET`：只允许 http/https，解析 DNS 并拒绝本地、内网、链路本地、组播与保留地址，最多跟随 4 次跳转，限制 6 秒超时和 2KB Range，不携带凭据。
+Demo 探测是带 SSRF 防护的 `GET`：只允许 http/https，解析 DNS 并拒绝本地、内网、链路本地、组播与保留地址，最多跟随 3 次重定向（共 4 次请求），限制 6 秒超时和 2KB Range，不携带凭据。
 
 ## 03 可复现性（3）
 
@@ -56,7 +56,7 @@ Demo 探测是带 SSRF 防护的 `GET`：只允许 http/https，解析 DNS 并�
 |---|---|---|
 | `security.envCommitted` | 没有提交真实环境文件 | 仓库存在 `.env`、`.env.local` 等非模板环境文件 → 需修复；否则通过 |
 | `security.sensitiveFiles` | 没有证书或凭据文件 | 没发现 `id_rsa`、`id_ed25519`、`credentials.*`、`service-account*.json`、`*.pem`、`*.key`、`*.p12`、`*.pfx`、`*.jks` 等 → 通过；发现 → 需修复 |
-| `security.secretPatterns` | 未发现明显密钥模式 | 在 README 和最多 10 个被选中的文本文件中匹配高置信模式（GitHub token、OpenAI-style key、AWS access key、Google API key、Slack token、Stripe live key、私钥块）→ 发现则需修复；只有通用赋值启发式命中 → 待确认；否则通过 |
+| `security.secretPatterns` | 未发现明显密钥模式 | 在 README、配置与 workflow 文本，以及最多 10 个敏感候选文本文件（总数可能略多于 10）中匹配高置信模式（GitHub token、OpenAI-style key、AWS access key、Google API key、Slack token、Stripe live key、私钥块）→ 发现则需修复；只有通用赋值启发式命中 → 待确认；否则通过 |
 | `security.envIgnored` | 环境文件被 .gitignore 排除 | `.gitignore` 含 `.env`、`.env*` 或 `.env.*` 规则 → 通过；否则待确认 |
 
 ## 整体摘要

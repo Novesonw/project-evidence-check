@@ -37,7 +37,7 @@ npm run check
 - **来源与部署**：服务已连接 GitHub `Novesonw/project-evidence-check` 的 `main` 分支；Railpack 构建，根目录 `/web`，Node 24（`.nvmrc`）。实测 push 到 `main` 未自动触发新部署，更新后用 `railway service redeploy --from-source` 或在 Railway 面板手动部署
 - **持久化**：Volume `web-volume`（0.5GB）挂载到 `/data`；`EVIDENCE_DB_PATH=/data/evidence.db`
 - **环境变量**：`EVIDENCE_DB_PATH=/data/evidence.db`、`NEXT_TELEMETRY_DISABLED=1`；`GITHUB_TOKEN` 尚未设置
-- **成本**：Railway Free（新账户目前处于 30 天 Trial；到期后需确认切回 Free）
+- **套餐与成本**：workspace 已于 2026-12-29 从 Trial 切到 Free（API 返回 `plan=FREE`、`isTrialing=false`）；`sleepApplication=true`
 - **运行特性**：Free 方案空闲 5–10 分钟后休眠，下一次访问会自动唤醒，首次打开可能慢几秒
 
 ## 数据

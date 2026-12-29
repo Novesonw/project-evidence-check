@@ -46,7 +46,7 @@ flowchart LR
   A[Browser] -->|POST /api/scans| B[Next.js Route Handler]
   B --> C[GitHub REST API]
   B --> D[raw.githubusercontent.com]
-  B --> E[SSRF-safe demo probe]
+  B --> E[demo probe with DNS and redirect checks]
   B --> F[25 deterministic checks]
   F --> G[(SQLite scan store)]
   G --> H[Report page]
@@ -59,8 +59,8 @@ flowchart LR
 
 - **评分可解释**：规则返回 `pass / review / issue`，并带证据链接和修复建议；不把规则偷偷压成一个数字。
 - **GitHub API 限流**：支持服务端 `GITHUB_TOKEN`；未认证时 60 次/小时，认证后 5,000 次/小时。错误会区分 404、403、限流与超时，限流时返回上游重置时间。[GitHub 文档](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)
-- **安全扫描**：识别 `.env`、常见证书文件和常见密钥模式；发现疑似密钥时只显示位置，不回显具体值。扫描范围有限，可能在 README 和最多 10 个文本文件中进行。
-- **Demo 链接检查**：只接受 http/https，先解析 DNS 并阻止本地、内网、链路本地与保留地址；限制重定向次数和超时，防止基本 SSRF。
+- **安全扫描**：识别 `.env`、常见证书文件和常见密钥模式；发现疑似密钥时只显示位置，不回显具体值。扫描范围是 README、配置与 workflow 文本，加上最多 10 个敏感候选文本文件（总数可能略多于 10）；每个候选最多 140KB，仅做有限模式匹配。
+- **Demo 链接检查**：只接受 http/https，先解析 DNS 并阻止本地、内网、链路本地与保留地址；逐跳校验重定向、限制跳转次数和超时，防止基本 SSRF。解析结果没有固定到后续连接，不能抵御 DNS rebinding。
 - **可复现**：每次扫描记录仓库的 commit SHA、规则结果和时间；复测报告基于两次结果的逐项对比。
 - **数据最小化**：v1 不需要账号，不采集邮箱；只存储公开仓库的扫描结果。
 
@@ -123,8 +123,6 @@ npm run check
 ```text
 项目证据体检/
 ├─ README.md
-├─ AGENTS.md                  # 代码与交付约定
-├─ 00-项目规划清单.md          # 规划、验证、维护与证据纪律
 ├─ docs/
 │  ├─ prd.md
 │  ├─ rules-v1.md
@@ -147,6 +145,9 @@ npm run check
 - Demo 的发现依赖仓库主页字段或 README 里的明确链接；可访问性只代表扫描时状态。
 - 密钥检测是有限模式与有限文件范围，可能漏报或误报；不构成安全审计。
 - 提交活跃度与提交信息只基于最近 30 条提交样本。
+- 当前线上未设置 `GITHUB_TOKEN`：GitHub 未认证配额是 60 次/小时，每次扫描要 4 次 API 请求，访问集中时可能返回 429。
+- 规则是启发式检查：README 中的非徽章图片都算截图候选，`tests/` 下的测试辅助文件也可能被当成测试，CI 中的字符串匹配也可能误判。
+- GitHub 文件树被截断时只分析返回的部分；快照记录了 `treeTruncated`，但页面和 Markdown 导出没有展示这个警告。
 - 用户验证尚未开始；当前证据来自自动测试、两个真实仓库的扫描和开发者自测。
 
 ## License

@@ -2,3 +2,5 @@
 .env
 .env.*
 !.env.example
+/AGENTS.md
+/00-项目规划清单.md
