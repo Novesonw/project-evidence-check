@@ -30,6 +30,16 @@ npm run check
 
 健康检查：`GET /api/health`。
 
+## 当前线上部署（2026-12-29）
+
+- **地址**：<https://web-production-cb89d1cf.up.railway.app>
+- **平台**：Railway；项目 `project-evidence-check`，环境 `production`，服务 `web`，区域 `iad`
+- **自动部署**：服务已连接 GitHub `Novesonw/project-evidence-check` 的 `main` 分支；Railpack 构建，根目录 `/web`，Node 24（`.nvmrc`）
+- **持久化**：Volume `web-volume`（0.5GB）挂载到 `/data`；`EVIDENCE_DB_PATH=/data/evidence.db`
+- **环境变量**：`EVIDENCE_DB_PATH=/data/evidence.db`、`NEXT_TELEMETRY_DISABLED=1`；`GITHUB_TOKEN` 尚未设置
+- **成本**：Railway Free（新账户目前处于 30 天 Trial；到期后需确认切回 Free）
+- **运行特性**：Free 方案空闲 5–10 分钟后休眠，下一次访问会自动唤醒，首次打开可能慢几秒
+
 ## 数据
 
 - 默认 SQLite 路径：`web/data/evidence.db`；由 `EVIDENCE_DB_PATH` 覆盖。
@@ -53,7 +63,7 @@ npm run check
 4. 部署后走一遍：`/api/health` → 首页体检一个仓库 → 打开报告 → 导出 Markdown → 重新扫描 → 查看对比。
 5. 把真实可访问地址写进 README 与 [evidence.md](evidence.md)。
 
-注意：当前存储使用本地 SQLite 文件。如果部署到无持久磁盘的 Serverless 平台，扫描记录可能在函数实例之间丢失；需要先改为远程数据库或挂载持久卷。项目还没完成线上部署。
+注意：当前线上环境已用 Railway 持久卷保存 SQLite 数据；本地运行仍写 `web/data/evidence.db`。如果以后迁移到无持久磁盘的 Serverless 平台，需要先改为远程数据库或挂载持久卷。
 
 ## 安全
 

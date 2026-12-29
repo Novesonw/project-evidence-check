@@ -50,6 +50,17 @@ describe("runChecks", () => {
     expect(tests?.status).toBe("pass");
   });
 
+  it("links scripts from a package.json in a subdirectory", () => {
+    const facts = {
+      ...weakFacts(),
+      files: [{ path: "web/package.json", size: 500 }],
+      packageScripts: ["build", "test"],
+    };
+    const scripts = runChecks(facts).find((check) => check.id === "repro.scripts");
+    expect(scripts?.status).toBe("pass");
+    expect(scripts?.evidence[0].href).toContain("/web/package.json");
+  });
+
   it("reports newly passed checks after a repair", () => {
     const previous = buildScanReport(weakFacts(), runChecks(weakFacts()));
     const previousRecord = { id: "prev12345678", report: previous, previousId: null };

@@ -160,7 +160,12 @@ export async function collectSupportFacts(data: GitHubData): Promise<SupportFact
         otherCiFiles.has(path.toLowerCase()),
     )
     .slice(0, 3);
-  const packageJsonPath = paths.find((path) => path.toLowerCase() === "package.json") ?? null;
+  const packageJsonPath =
+    paths.find((path) => path.toLowerCase() === "package.json") ??
+    paths
+      .filter((path) => path.toLowerCase().endsWith("/package.json"))
+      .sort((a, b) => a.split("/").length - b.split("/").length || a.localeCompare(b))[0] ??
+    null;
   const gitignorePath = paths.find((path) => path === ".gitignore") ?? null;
 
   const secretCandidates = paths

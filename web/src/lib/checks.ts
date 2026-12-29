@@ -469,7 +469,13 @@ function reproducibilityChecks(facts: AnalysisFacts): CheckResult[] {
     .filter((file) => runtimeEntryFiles.has(basename(file.path).toLowerCase()))
     .map((file) => file.path);
   const popularScriptsFound = facts.packageScripts.filter((name) => popularScripts.has(name));
-  const scriptsPath = facts.files.find((file) => file.path.toLowerCase() === "package.json")?.path ?? null;
+  const scriptsPath =
+    facts.files.find((file) => file.path.toLowerCase() === "package.json")?.path ??
+    facts.files
+      .filter((file) => file.path.toLowerCase().endsWith("/package.json"))
+      .sort((a, b) => a.path.split("/").length - b.path.split("/").length || a.path.localeCompare(b.path))[0]
+      ?.path ??
+    null;
   const scriptsReady = popularScriptsFound.length > 0 || entryFiles.length > 0;
   const scriptsEvidence = scriptsReady
     ? [

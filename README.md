@@ -4,7 +4,17 @@
 
 输入一个公开 GitHub 仓库，从 6 个维度完成 25 项可解释检查：它现在能证明什么、还缺什么、先修哪几处。修完后再次扫描，可以看到新增通过项和仍然缺失的证据。每条结论都附带仓库里的出处。
 
-**当前状态**：本地 MVP 已完成并验证，包含扫描、报告、复测对比、Markdown 导出、自动化测试与生产构建。线上 Demo、大样本标注与真实用户反馈尚未完成；没有任何虚构的用户数据。
+**当前状态**：已上线，包含扫描、报告、复测对比、Markdown 导出、自动化测试与生产构建。约 30 个仓库的标注集与真实用户反馈仍在后续阶段；没有任何虚构的用户数据。
+
+## 在线体验
+
+**Demo：** <https://web-production-cb89d1cf.up.railway.app>
+
+首次访问可能因免费实例休眠而等待几秒。下面是线上首页与一份真实报告：
+
+![项目证据体检首页](docs/screenshots/home.jpg)
+
+![一份真实的体检报告](docs/screenshots/report.jpg)
 
 ## 它能做什么
 
@@ -90,12 +100,12 @@ npm start
 
 记录在 [docs/evidence.md](docs/evidence.md)：
 
-- `npm run check`：ESLint、TypeScript、Vitest 全部通过（4 个测试文件、13 个测试）
+- `npm run check`：ESLint、TypeScript、Vitest 全部通过（4 个测试文件、14 个测试）
 - `npm run build`：Next.js 16.5.3 生产构建通过
 - 2 个真实公开仓库完成端到端扫描（`sindresorhus/slugify`、`mermaid-js/mermaid-live-editor`）
 - 已验证的 API 错误路径：无效 JSON、非 GitHub 链接、不存在的仓库、不存在的报告、导出不存在的报告
 
-尚未完成：线上部署、约 30 个仓库的人工标注对照集、真实用户调研或内测、真实浏览器自动化 E2E。项目不会把这些未完成事项写成已有成果。
+尚未完成：约 30 个仓库的人工标注对照集、真实用户调研或内测、真实浏览器自动化 E2E。项目不会把这些未完成事项写成已有成果。
 
 ## 测试
 
@@ -118,7 +128,8 @@ npm run check
 │  ├─ rules-v1.md
 │  ├─ evidence.md
 │  ├─ runbook.md
-│  └─ peer-project-scan.md
+│  ├─ peer-project-scan.md
+│  └─ screenshots/
 ├─ .github/workflows/ci.yml
 └─ web/                       # Next.js 应用
    ├─ src/app/                # 页面与 Route Handlers
@@ -129,7 +140,7 @@ npm run check
 
 ## 已知限制
 
-- v1 使用本地 SQLite 文件；部署到无持久磁盘的 Serverless 平台前需要换持久存储或持久卷。
+- 当前部署在 Railway Free：0.5GB Volume 持久化 SQLite，服务闲置 5–10 分钟后休眠，首次访问可能稍慢；免费额度与平台政策可能变化。
 - 规则基于可观察的仓库信号；不会判断代码质量、需求价值、功能正确性或商业可行性。
 - Demo 的发现依赖仓库主页字段或 README 里的明确链接；可访问性只代表扫描时状态。
 - 密钥检测是有限模式与有限文件范围，可能漏报或误报；不构成安全审计。

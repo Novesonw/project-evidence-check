@@ -1,1 +1,4 @@
 .railway/
+.env
+.env.*
+!.env.example
