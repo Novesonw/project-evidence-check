@@ -103,6 +103,8 @@ npm start
 - `npm run check`：ESLint、TypeScript、Vitest 全部通过（4 个测试文件、14 个测试）
 - `npm run build`：Next.js 16.5.3 生产构建通过
 - 2 个真实公开仓库完成端到端扫描（`sindresorhus/slugify`、`mermaid-js/mermaid-live-editor`）
+- Railway 线上部署：健康检查与首页返回 200；最终自测报告 `d879d992c7c3` 为 24 通过 / 1 待确认 / 0 需修复
+- SQLite 持久化：两次重新部署后，之前的报告仍可访问；线上自测前后结果保留复测对比
 - 已验证的 API 错误路径：无效 JSON、非 GitHub 链接、不存在的仓库、不存在的报告、导出不存在的报告
 
 尚未完成：约 30 个仓库的人工标注对照集、真实用户调研或内测、真实浏览器自动化 E2E。项目不会把这些未完成事项写成已有成果。
